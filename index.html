@@ -5799,6 +5799,24 @@ body.portal-open {
           console.error('Lead storage sync error:', err);
         }
 
+        // Web3Forms email dispatch
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: "149cb94f-8f29-48b1-89e7-aa0487046363",
+            subject: "New Homepage Consultation Brief - IKSY Digital Website",
+            from_name: "IKSY Digital Website",
+            name: newLead.name,
+            brand: newLead.brand,
+            email: newLead.email,
+            url: newLead.url,
+            objective: newLead.objective,
+            budget: newLead.budget,
+            notes: newLead.notes
+          })
+        }).catch(err => console.error('Web3Forms consultation dispatch error:', err));
+
         setTimeout(() => {
           form.innerHTML = `
             <div style="text-align: center; padding: 3rem 1.5rem;">
@@ -6146,6 +6164,22 @@ body.portal-open {
         } catch (err) {
           console.error('Audit storage sync error:', err);
         }
+
+        // Web3Forms email dispatch
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: "149cb94f-8f29-48b1-89e7-aa0487046363",
+            subject: "New Free Audit Request - IKSY Digital Website",
+            from_name: "IKSY Digital Audit Modal",
+            name: newAudit.name,
+            business: newAudit.business,
+            type: newAudit.type,
+            phone: newAudit.phone,
+            email: newAudit.email
+          })
+        }).catch(err => console.error('Web3Forms audit dispatch error:', err));
 
         form.innerHTML = `
           <div style="text-align: center; padding: 2.5rem 1rem;">
